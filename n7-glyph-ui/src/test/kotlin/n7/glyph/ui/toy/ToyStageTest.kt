@@ -63,6 +63,7 @@ class ToyStageTest {
     private val first = FakeEngine()
     private var engine: ToyEngine by mutableStateOf(first)
     private var hint by mutableStateOf("TILT.")
+    private var label by mutableStateOf<String?>("HOLD")
     private var haptics by mutableStateOf(true)
     private var shown by mutableStateOf(true)
 
@@ -76,7 +77,7 @@ class ToyStageTest {
         sensors.addSensor(gyroscope)
         rule.mainClock.autoAdvance = false
         rule.setContent {
-            if (shown) ToyStage(engine = engine, holdLabel = "HOLD", hint = hint, haptics = haptics)
+            if (shown) ToyStage(engine = engine, holdLabel = label, hint = hint, haptics = haptics)
         }
         rule.waitForIdle()
     }
@@ -195,6 +196,16 @@ class ToyStageTest {
         val frames = first.dts.size
         advance(500)
         assertEquals(frames, first.dts.size)
+    }
+
+    @Test
+    fun nullLabelHidesTheButtonWithoutStoppingTheStage() {
+        label = null
+        advance(300)
+        rule.onNodeWithText("HOLD").assertDoesNotExist()
+        rule.onNodeWithText("TILT.").assertExists()
+        assertTrue(first.dts.isNotEmpty())
+        assertBothSensors()
     }
 
     @Test

@@ -54,14 +54,14 @@ internal class FramePacer(startNs: Long) {
 }
 
 /**
- * The toy running on the app screen: the round matrix, driven by the phone's own sensors, with an on-screen stand-in for the
- * Glyph Button. Runs only while the screen is resumed.
+ * The toy running on the app screen: the round matrix, driven by the phone's own sensors, with an optional on-screen
+ * stand-in for the Glyph Button. Runs only while the screen is resumed.
  *
  * Until the first frame (and in previews) it shows [ToyEngine.still]. While the screen is not resumed the last frame
  * stays up, the engine gets no frames and the sensors are off. A new [engine] instance restarts everything for it; a
  * hold in progress on the old one still gets its [ToyEngine.onRelease]. All engine calls happen on the main thread.
  *
- * @param holdLabel label of the [GlyphHoldButton], for example "HOLD TO JUMP".
+ * @param holdLabel label of the [GlyphHoldButton], for example "HOLD TO JUMP"; null hides the button for motion-only toys.
  * @param hint one line under the button, for example how to play.
  * @param contentDescription what the matrix shows, for TalkBack.
  * @param haptics play the engine's [Haptic]s (needs the VIBRATE permission in the app). They are drained either way.
@@ -70,7 +70,7 @@ internal class FramePacer(startNs: Long) {
 @Composable
 public fun ToyStage(
     engine: ToyEngine,
-    holdLabel: String,
+    holdLabel: String?,
     modifier: Modifier = Modifier,
     matrixSize: Dp = 224.dp,
     hint: String? = null,
@@ -108,10 +108,12 @@ public fun ToyStage(
 
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         StageMatrix(cells, matrixSize, contentDescription)
-        Spacer(Modifier.height(N7Spacing.Space6))
-        // A new engine gets a new button; disposing the old one releases a hold the old engine is in.
-        key(engine) {
-            GlyphHoldButton(label = holdLabel, onLongPress = engine::onLongPress, onRelease = engine::onRelease)
+        if (holdLabel != null) {
+            Spacer(Modifier.height(N7Spacing.Space6))
+            // A new engine gets a new button; disposing the old one releases a hold the old engine is in.
+            key(engine) {
+                GlyphHoldButton(label = holdLabel, onLongPress = engine::onLongPress, onRelease = engine::onRelease)
+            }
         }
         if (hint != null) {
             Spacer(Modifier.height(N7Spacing.Space3))
