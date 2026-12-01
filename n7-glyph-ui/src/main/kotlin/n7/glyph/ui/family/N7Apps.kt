@@ -48,9 +48,10 @@ public object N7Apps {
     public val Party: N7App = N7App("n7.glyphparty", R.string.n7_app_party, R.string.n7_app_party_summary, FamilyIcons.Party, FamilyIcons.PartySignal)
     public val Guess: N7App = N7App("n7.glyphguess", R.string.n7_app_guess, R.string.n7_app_guess_summary, FamilyIcons.Guess, FamilyIcons.GuessSignal)
     public val Fishing: N7App = N7App("n7.glyphfishing", R.string.n7_app_fishing, R.string.n7_app_fishing_summary, FamilyIcons.Fishing, FamilyIcons.FishingSignal)
+    public val Fidget: N7App = N7App("n7.fidgetwidgets", R.string.n7_app_fidget, R.string.n7_app_fidget_summary, FamilyIcons.Fidget, FamilyIcons.FidgetSignal)
 
     /** Every family app on Google Play: a card opens its store page. */
-    public val all: List<N7App> = listOf(Pet, Snake, FlappyBox, Flame, Safe, Challenge, Party, Guess, Fishing)
+    public val all: List<N7App> = listOf(Fidget, Pet, Snake, FlappyBox, Flame, Safe, Challenge, Party, Guess, Fishing)
 
     /** The family without the app that is asking. */
     public fun others(currentPackage: String): List<N7App> = all.filter { it.packageName != currentPackage }

@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "com.github.i30mb1"
-version = providers.gradleProperty("libVersion").getOrElse("0.5.0")
+version = providers.gradleProperty("libVersion").getOrElse("0.5.1")
 
 android {
     namespace = "n7.glyph.ui"

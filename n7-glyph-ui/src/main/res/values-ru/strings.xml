@@ -10,6 +10,8 @@
     <string name="n7_app_party_summary">Передай дракона бережно, выполняй приказы командира.</string>
     <string name="n7_app_guess_summary">Телефон на лоб: зажми — очко, встряхни — пропуск.</string>
     <string name="n7_app_fishing_summary">Наклони — заброс, рывок — подсечка, зажми — тяни.</string>
+    <string name="n7_app_fidget">Живые виджеты: Fidget</string>
+    <string name="n7_app_fidget_summary">Живые виджеты на рабочий стол: крути, лопай, играй.</string>
     <string name="n7_supporter_title">Supporter</string>
     <string name="n7_supporter_pitch">Нравится игра? Угости разработчика кофе. Игра в любом случае остаётся бесплатной.</string>
     <string name="n7_supporter_thanks">Спасибо за кофе!</string>

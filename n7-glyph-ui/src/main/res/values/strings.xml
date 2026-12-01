@@ -20,6 +20,8 @@
     <string name="n7_app_guess_summary">Phone on your forehead: hold to score, shake to skip.</string>
     <string name="n7_app_fishing" translatable="false">Glyph Fishing</string>
     <string name="n7_app_fishing_summary">Tip to cast, flick on the bite, hold to reel in.</string>
+    <string name="n7_app_fidget">Fidget Widgets</string>
+    <string name="n7_app_fidget_summary">Live widgets for your home screen: spin, pop and play.</string>
     <string name="n7_supporter_title">Supporter</string>
     <string name="n7_supporter_pitch">Like the game? Buy the developer a coffee. The game stays free either way.</string>
     <string name="n7_supporter_thanks">Thank you for the coffee!</string>

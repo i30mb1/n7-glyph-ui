@@ -25,6 +25,7 @@ APPS = [
     ("Party", "glyph-party"),
     ("Guess", "glyph-guess"),
     ("Fishing", "glyph-fishing"),
+    ("Fidget", "essential_widgets"),
 ]
 
 # Brightness steps of a picture row: '.' is dark, '1'..'9' are 0.2..1.0.
