@@ -283,14 +283,16 @@ public class MatrixCanvas {
                 for (x in GlyphMatrixSpec.rowRange(y)) {
                     val v = frame.getOrElse(y * SIZE + x) { 0 }
                     if (v <= 0) continue
-                    val level = (min(v, MAX).toFloat() / MAX).pow(0.45f)
-                    out += Cell(x, y, max(level, MIN_CELL_LEVEL))
+                    out += Cell(x, y, CELL_LEVEL[min(v, MAX)])
                 }
             }
             return out
         }
 
         private const val MIN_CELL_LEVEL = 0.12f
+
+        // Every frame of a running toy goes through [cells]: the level of each brightness is worked out once.
+        private val CELL_LEVEL = FloatArray(MAX + 1) { max((it.toFloat() / MAX).pow(0.45f), MIN_CELL_LEVEL) }
 
         // Lines with every coordinate within this are walked as given (exact Bresenham); longer ones are clipped first.
         private const val NEAR = 4096L
