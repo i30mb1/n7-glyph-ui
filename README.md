@@ -43,6 +43,8 @@ Local development next to an app: `includeBuild("../n7-glyph-ui")` in the app's 
 2. The store kit writes `store/catalog.json` in the app (title, summaries, icon cells, red signal cells).
 3. Add the app's folder to `APPS` in `tools/catalog_icons.py` and run it: it rewrites `family/FamilyIcons.kt`.
 4. Add the title and the summaries to `res/values*/strings.xml` and the app to `N7Apps.all`.
+   Set `nothingOnly = true` if the manifest requires `com.nothing.feature`, and `language` if the app does not speak English:
+   `MoreFromN7` hides what this phone cannot install or its owner cannot read.
 5. Tag a new library version and bump it in every app, so each app shows the new one.
 
 Put an app into `N7Apps.all` only when its Google Play page is live: a card opens that page.
