@@ -23,9 +23,8 @@
     <string name="n7_app_fidget">Fidget Widgets</string>
     <string name="n7_app_fidget_summary">Live widgets for your home screen: spin, pop and play.</string>
     <string name="n7_supporter_title">Supporter</string>
-    <string name="n7_supporter_pitch">Like the game? Buy the developer a coffee. The game stays free either way.</string>
+    <string name="n7_supporter_pitch">Buy the developer a coffee</string>
     <string name="n7_supporter_thanks">Thank you for the coffee!</string>
-    <string name="n7_supporter_perk_matrix">A cup of coffee on the matrix and sparkles running round the rim every time the toy starts</string>
     <string name="n7_supporter_buy">Buy a coffee · %1$s</string>
     <string name="n7_supporter_unavailable">Coming soon on Google Play</string>
     <string name="n7_supporter_close">Close</string>

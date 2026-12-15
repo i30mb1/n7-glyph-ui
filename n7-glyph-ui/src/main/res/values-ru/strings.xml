@@ -13,9 +13,8 @@
     <string name="n7_app_fidget">Живые виджеты: Fidget</string>
     <string name="n7_app_fidget_summary">Живые виджеты на рабочий стол: крути, лопай, играй.</string>
     <string name="n7_supporter_title">Supporter</string>
-    <string name="n7_supporter_pitch">Нравится игра? Угости разработчика кофе. Игра в любом случае остаётся бесплатной.</string>
+    <string name="n7_supporter_pitch">Угости разработчика кофе</string>
     <string name="n7_supporter_thanks">Спасибо за кофе!</string>
-    <string name="n7_supporter_perk_matrix">Чашка кофе на матрице и искры по ободу при каждом запуске игрушки</string>
     <string name="n7_supporter_buy">Угостить кофе · %1$s</string>
     <string name="n7_supporter_unavailable">Скоро в Google Play</string>
     <string name="n7_supporter_close">Закрыть</string>

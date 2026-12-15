@@ -19,8 +19,7 @@ import kotlinx.coroutines.flow.StateFlow
 
 /**
  * "Supporter", the one purchase in every n7 app: a Google Play in-app product [PRODUCT_ID] (one-time, not consumed),
- * a cup of coffee for the developer. It never locks the game: the player gets the thank-you on the matrix
- * ([SupporterToy]) and one small extra the app chooses.
+ * a cup of coffee for the developer. It never locks the app: the player gets a small extra or two the app chooses.
  *
  * The purchase is remembered in the app's preferences, so the toy service (no billing there) reads it with
  * [Supporter.state], and is checked against Play on every [connect]: a refund takes the extra back.
@@ -32,7 +31,6 @@ public class Supporter(context: Context) {
         private const val TAG = "Supporter"
         private const val PREFS = "n7_supporter"
         private const val KEY_OWNED = "owned"
-        private const val KEY_THANKED = "thanked"
 
         private fun prefs(context: Context): SharedPreferences =
             context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -40,13 +38,10 @@ public class Supporter(context: Context) {
         /** Whether this player bought Supporter, as last confirmed by Play. Cheap: one preference. */
         public fun owned(context: Context): Boolean = prefs(context).getBoolean(KEY_OWNED, false)
 
-        /** The purchase as [SupporterToy] sees it. */
+        /** The purchase for a toy or a service, read afresh every time. */
         public fun state(context: Context): SupporterState = object : SupporterState {
             private val p = prefs(context)
             override val owned: Boolean get() = p.getBoolean(KEY_OWNED, false)
-            override var thanked: Boolean
-                get() = p.getBoolean(KEY_THANKED, false)
-                set(value) { p.edit().putBoolean(KEY_THANKED, value).apply() }
         }
     }
 
@@ -133,10 +128,7 @@ public class Supporter(context: Context) {
     }
 
     private fun save(bought: Boolean) {
-        val e = prefs.edit().putBoolean(KEY_OWNED, bought)
-        // A refund and a new purchase later earn a new thank-you.
-        if (!bought) e.putBoolean(KEY_THANKED, false)
-        e.apply()
+        prefs.edit().putBoolean(KEY_OWNED, bought).apply()
         _owned.value = bought
     }
 }

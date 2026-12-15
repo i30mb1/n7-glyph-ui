@@ -17,10 +17,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.remember
@@ -36,21 +34,16 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.compose.ui.unit.dp
-import kotlinx.coroutines.delay
 import n7.glyph.ui.R
-import n7.glyph.ui.components.GlyphMatrix
 import n7.glyph.ui.components.N7Button
 import n7.glyph.ui.components.N7ButtonVariant
 import n7.glyph.ui.components.N7Card
-import n7.glyph.ui.components.SectionLabel
-import n7.glyph.ui.matrix.GlyphMatrixSpec
-import n7.glyph.ui.matrix.Cell
 import n7.glyph.ui.theme.N7Colors
 import n7.glyph.ui.theme.N7Type
 
 /**
- * The Supporter card, the same in every n7 app: the steaming cup on a small matrix, what the purchase gives (the
- * thank-you on the matrix and the app's own [perks]) and the button, or the thanks once it is bought.
+ * The Supporter card, the same in every n7 app: what the purchase gives (the app's own [perks], a few words each) and the
+ * button, or the thanks once it is bought.
  * @param price from [Supporter.price]; null shows "coming soon" and a disabled button.
  */
 @Composable
@@ -66,7 +59,7 @@ public fun SupporterCard(
     }
 }
 
-/** What the card and the dialog share: label, pitch or thanks, the cup, the perks and the buy button. */
+/** What the card and the dialog share: the pitch or the thanks, the perks and the buy button. */
 @Composable
 private fun SupporterContent(
     owned: Boolean,
@@ -77,18 +70,8 @@ private fun SupporterContent(
     after: @Composable () -> Unit = {},
 ) {
     Column(Modifier.padding(vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                SectionLabel(stringResource(R.string.n7_supporter_title))
-                Text(
-                    stringResource(if (owned) R.string.n7_supporter_thanks else R.string.n7_supporter_pitch),
-                    style = if (owned) N7Type.Title else N7Type.BodyS,
-                    color = if (owned) N7Colors.Ink else N7Colors.InkMuted,
-                )
-            }
-            Box(Modifier.size(88.dp)) { Coffee() }
-        }
-        (listOf(stringResource(R.string.n7_supporter_perk_matrix)) + perks).forEach { Perk(it) }
+        Text(stringResource(if (owned) R.string.n7_supporter_thanks else R.string.n7_supporter_pitch), style = N7Type.Title, color = N7Colors.Ink)
+        perks.forEach { Perk(it) }
         if (!owned) {
             N7Button(
                 text = if (price != null) stringResource(R.string.n7_supporter_buy, price) else stringResource(R.string.n7_supporter_unavailable),
@@ -161,24 +144,6 @@ public fun SupporterCorner(perks: List<String>, modifier: Modifier = Modifier, s
             onDismiss = { open = false },
         )
     }
-}
-
-/** The thank-you cup, looping. */
-@Composable
-private fun Coffee() {
-    var t by remember { mutableLongStateOf(600L) }
-    LaunchedEffect(Unit) {
-        while (true) {
-            delay(80)
-            // Loop the steady middle of the animation: no fade in or out on the card.
-            t = if (t >= SupporterGlyphs.COFFEE_MS - 600) 600 else t + 80
-        }
-    }
-    val frame = SupporterGlyphs.coffee(t)
-    val cells = buildList {
-        for (i in frame.indices) if (frame[i] > 0) add(Cell(i % GlyphMatrixSpec.SIZE, i / GlyphMatrixSpec.SIZE, (frame[i] / 2000f).coerceIn(0.15f, 1f)))
-    }
-    GlyphMatrix(cells = cells, modifier = Modifier.size(88.dp), glow = false)
 }
 
 @Composable
