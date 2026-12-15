@@ -27,6 +27,8 @@ APPS = [
     ("Fishing", "glyph-fishing"),
     ("Fidget", "essential_widgets"),
     ("Karaoke", "GlyphMusics"),
+    ("Kcal", "KcalAI"),
+    ("Dota", "AD2"),
 ]
 
 # Brightness steps of a picture row: '.' is dark, '1'..'9' are 0.2..1.0.

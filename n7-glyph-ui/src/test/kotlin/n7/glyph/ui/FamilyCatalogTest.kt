@@ -31,4 +31,21 @@ class FamilyCatalogTest {
             assertTrue(others.none { it.packageName == app.packageName })
         }
     }
+
+    @Test
+    fun aPhoneWithoutTheMatrixSeesOnlyAppsItCanInstall() {
+        val seen = N7Apps.others("n7.glyphkaraoke", nothingPhone = false, languages = setOf("ru", "en"))
+        assertEquals(listOf(N7Apps.Fidget, N7Apps.Pet, N7Apps.Kcal, N7Apps.Dota), seen)
+    }
+
+    @Test
+    fun aNothingPhoneSeesEveryApp() {
+        assertEquals(N7Apps.others("n7.snake"), N7Apps.others("n7.snake", nothingPhone = true, languages = setOf("en", "ru")))
+    }
+
+    @Test
+    fun anAppInRussianIsNotOfferedToThoseWhoDoNotReadIt() {
+        val seen = N7Apps.others("n7.snake", nothingPhone = true, languages = setOf("en"))
+        assertEquals(N7Apps.others("n7.snake") - N7Apps.Kcal, seen)
+    }
 }
