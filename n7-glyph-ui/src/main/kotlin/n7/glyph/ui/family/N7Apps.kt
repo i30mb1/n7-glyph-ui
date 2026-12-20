@@ -61,9 +61,10 @@ public object N7Apps {
     public val Karaoke: N7App = N7App("n7.glyphkaraoke", R.string.n7_app_karaoke, R.string.n7_app_karaoke_summary, FamilyIcons.Karaoke, FamilyIcons.KaraokeSignal)
     public val Kcal: N7App = N7App("n7.kcalai", R.string.n7_app_kcal, R.string.n7_app_kcal_summary, FamilyIcons.Kcal, FamilyIcons.KcalSignal, language = "ru")
     public val Dota: N7App = N7App("n7.ad2", R.string.n7_app_dota, R.string.n7_app_dota_summary, FamilyIcons.Dota, FamilyIcons.DotaSignal)
+    public val Timer: N7App = N7App("n7.glyphtimer", R.string.n7_app_timer, R.string.n7_app_timer_summary, FamilyIcons.Timer, FamilyIcons.TimerSignal, nothingOnly = true)
 
     /** Every family app on Google Play: a card opens its store page. */
-    public val all: List<N7App> = listOf(Fidget, Karaoke, Pet, Snake, FlappyBox, Flame, Safe, Challenge, Party, Guess, Fishing, Kcal, Dota)
+    public val all: List<N7App> = listOf(Fidget, Karaoke, Pet, Snake, FlappyBox, Flame, Safe, Challenge, Party, Guess, Fishing, Timer, Kcal, Dota)
 
     /** The system feature Google Play looks at when it decides who may install a Nothing-only app. */
     private const val NOTHING_FEATURE = "com.nothing.feature"

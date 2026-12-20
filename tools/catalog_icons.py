@@ -29,6 +29,7 @@ APPS = [
     ("Karaoke", "GlyphMusics"),
     ("Kcal", "KcalAI"),
     ("Dota", "AD2"),
+    ("Timer", "glyph-timer"),
 ]
 
 # Brightness steps of a picture row: '.' is dark, '1'..'9' are 0.2..1.0.

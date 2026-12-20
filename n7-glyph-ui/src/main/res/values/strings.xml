@@ -28,6 +28,8 @@
     <string name="n7_app_kcal_summary">Type or scan your food: calories and macros add up.</string>
     <string name="n7_app_dota" translatable="false">About Dota</string>
     <string name="n7_app_dota_summary">Dota 2 heroes, items, builds and mini-games.</string>
+    <string name="n7_app_timer" translatable="false">Glyph Timer</string>
+    <string name="n7_app_timer_summary">Five timers on the matrix: dial, focus, intervals, sand, breath.</string>
     <string name="n7_supporter_title">Supporter</string>
     <string name="n7_supporter_pitch">Buy the developer a coffee</string>
     <string name="n7_supporter_thanks">Thank you for the coffee!</string>

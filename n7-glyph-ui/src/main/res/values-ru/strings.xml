@@ -15,6 +15,7 @@
     <string name="n7_app_karaoke_summary">Слова песни загораются в такт на матрице и в виджете.</string>
     <string name="n7_app_kcal_summary">Напиши «гречка 200» или сканируй штрих-код: КБЖУ посчитается.</string>
     <string name="n7_app_dota_summary">Герои, предметы и сборки Dota 2, турниры и мини-игры.</string>
+    <string name="n7_app_timer_summary">Пять таймеров на матрице: крутилка, фокус, интервалы, песок, дыхание.</string>
     <string name="n7_supporter_title">Supporter</string>
     <string name="n7_supporter_pitch">Угости разработчика кофе</string>
     <string name="n7_supporter_thanks">Спасибо за кофе!</string>
